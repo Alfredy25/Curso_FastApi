@@ -6,8 +6,10 @@ from app.api.v1.auth.schemas import Token, UserPublic
 from app.core.security import create_access_token, get_current_user
 
 FAKE_USERS = {
-    "ricardo@example.com": {"email": "ricardo@example.com", "username": "ricardo", "password": "secret123"},
-    "alumno@example.com":  {"email": "alumno@example.com",  "username": "alumno",  "password": "123456"},
+    "ricardo@example.com":
+        {"id": 1, "email": "ricardo@example.com", "username": "ricardo", "password": "secret123"},
+    "alumno@example.com":
+        {"id": 2, "email": "alumno@example.com",  "username": "alumno",  "password": "123456"},
 }
 
 router = APIRouter(prefix="/auth", tags=["auth"])

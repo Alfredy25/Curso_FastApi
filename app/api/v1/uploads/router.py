@@ -1,9 +1,16 @@
-from fastapi import APIRouter, File, UploadFile, HTTPException, status
+from fastapi import APIRouter, File, UploadFile, HTTPException, status, Depends
 import os
+from typing import List
+from app.api.v1.uploads.schemas import PicPublic, ResponseUploads
+from app.api.v1.uploads.service import saved_uploaded_images
+from app.core.db import get_db
+from app.core.security import get_current_user
+from app.models import SobresFotos
 from app.services.file_storage import save_uploaded_image
 from starlette.responses import FileResponse
 from typing import Annotated
 from fastapi.responses import HTMLResponse
+from sqlalchemy.orm import Session
 
 router = APIRouter(prefix="/upload", tags=["uploads"])
 
@@ -39,8 +46,9 @@ async def save_file(file: UploadFile = File(...)):
     }
 
 @router.get("/api/fotos/{foto_id}")
-async def get_foto(foto_id: str):
-    file_path = os.path.join(MEDIA_DIR, foto_id)
+async def get_foto(foto_id: str, db: Session = Depends(get_db)):
+    sobre_foto = db.get(SobresFotos, foto_id)
+    file_path = sobre_foto.filepath
     if not file_path:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -53,12 +61,16 @@ async def create_files(files: Annotated[list[bytes], File()]):
     return {"file_sizes": [len(file) for file in files]}
 
 
-@router.post("/uploadfiles/")
-async def create_upload_files(files: Annotated[
-        list[UploadFile], File(description="Multiple files as UploadFile")
-    ],
+@router.post("/uploadfiles/", response_model=ResponseUploads)
+async def create_upload_files(
+        files: Annotated[
+            list[UploadFile], File(description="Multiple files as UploadFile")
+        ],
+        db: Session = Depends(get_db),
+        current_user = Depends(get_current_user),
+
 ):
-    return {"filenames": [file.filename for file in files]}
+    return saved_uploaded_images(files=files, db=db, user=current_user)
 
 @router.get("/")
 async def main():
