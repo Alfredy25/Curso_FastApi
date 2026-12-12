@@ -1,6 +1,6 @@
 from .author import AuthorORM
 from .tag import TagORM
 from .post import PostORM, post_tags
-from .sobres_fotos import SobresFotos
+from .sobres_fotos import SobreFoto
 
-__all__ = ["AuthorORM", "TagORM", "PostORM", "post_tags", "SobresFotos"]
+__all__ = ["AuthorORM", "TagORM", "PostORM", "post_tags", "SobreFoto"]
