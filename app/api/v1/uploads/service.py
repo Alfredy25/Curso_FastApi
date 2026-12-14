@@ -28,7 +28,7 @@ MAX_MB = int(os.getenv("MAX_UPLOAD_MB", "10"))
 CHUNKS = 1024 * 1024
 THUMB_LONG_SIDE = 88
 THUMB_QUALITY = 70
-LOCK_TTL = timedelta(minutes=5)
+LOCK_TTL = timedelta(minutes=10)
 TERMINAL = (StatusEnum.COMPLETADO, StatusEnum.DESCARTADO)
 
 
@@ -140,7 +140,8 @@ class SobreFotoService:
 
     async def saved_uploaded_images(self, files: list[UploadFile], user: dict) -> ResponseUploads:
         user_id = resolve_fake_user_id(user)
-        self.upload_dir.mkdir(parents=True, exist_ok=True)
+        if not self.upload_dir.exists():
+            self.upload_dir.mkdir(parents=True, exist_ok=True)
         items: list[UploadItem] = []
         for file in files:
             items.append(await self._ingest_one(file, user_id))
@@ -252,9 +253,9 @@ class SobreFotoService:
         foto = self.repo.get_by_id(foto_id)
         if foto is None:
             not_found(foto_id)
-        if foto.status not in LIVE_STATUSES or not foto.thumb_path or not Path(foto.thumb_path).is_file():
+        if foto.status not in LIVE_STATUSES or not foto.thumb_path or not Path(str(foto.thumb_path)).is_file():
             file_not_found()
-        return FileResponse(foto.thumb_path, media_type="image/jpeg")
+        return FileResponse(str(foto.thumb_path), media_type="image/jpeg")
 
     def get_archivo(self, foto_id: int, current_user: dict) -> FileResponse:
         user_id = resolve_fake_user_id(current_user)
@@ -334,12 +335,8 @@ class SobreFotoService:
         return _to_lock(self._require(foto_id))
 
     def _cerrar(
-        self,
-        foto_id: int,
-        current_user: dict,
-        new_status: StatusEnum,
-        registro_id: int | None,
-        message: str,
+            self, foto_id: int, current_user: dict, new_status: StatusEnum,
+            registro_id: int | None, message: str,
     ) -> FotoEstadoPublic:
         user_id = resolve_fake_user_id(current_user)
         foto = self.repo.get_by_id(foto_id)

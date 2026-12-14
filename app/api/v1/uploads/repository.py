@@ -124,12 +124,8 @@ class SobreFotoRepository:
         return result.rowcount or 0
 
     def mark_done_if_owner(
-        self,
-        foto_id: int,
-        user_id: int,
-        new_status: StatusEnum,
-        now: datetime,
-        cutoff: datetime,
+        self, foto_id: int, user_id: int,
+        new_status: StatusEnum, now: datetime, cutoff: datetime,
         registro_id: int | None,
     ) -> int:
         stmt = (
