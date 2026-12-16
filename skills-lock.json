@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "fastapi": {
+      "commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
+      "computedHash": "c22b192682fb559a76c5b74d5eb491754d8d381707b7f6964111b910ffc0ea1b",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "pytest": {
+      "commit": "718070a7d622921b01687799a1f9613f36c6f615",
+      "computedHash": "3a64b430d6b2768ad68f647f8a770db9f37a00a93dd9c927173f309fa46d140b",
+      "skillPath": "toolchains/python/testing/pytest/SKILL.md",
+      "source": "bobmatnyc/claude-mpm-skills",
+      "sourceType": "github"
+    },
+    "python-clean-code": {
+      "commit": "1b6b3cc1264b8fbe921c65002d05a3bf90ede178",
+      "computedHash": "99150bea17e2026c43047539f7e1245b188d1da06273542947957b5bbae69385",
+      "skillPath": "skills/python/python-clean-code/SKILL.md",
+      "source": "ertugrul-dmr/clean-code-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

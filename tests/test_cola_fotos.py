@@ -214,7 +214,7 @@ class ColaFotosTests(unittest.TestCase):
         db = self.Session()
         try:
             foto = db.get(SobreFoto, foto_id)
-            foto.locked_at = datetime.now(timezone.utc) - timedelta(minutes=6)
+            foto.locked_at = datetime.now(timezone.utc) - timedelta(minutes=10)
             db.commit()
         finally:
             db.close()

@@ -60,7 +60,7 @@ async def create_upload_files(
         current_user = Depends(get_current_user),
 
 ):
-    return await service.saved_uploaded_images(files=files, user=current_user)
+    return await service.save_uploaded_images(files=files, current_user=current_user)
 
 
 @fotos_router.get("", response_model=FotoQueueResponse)
