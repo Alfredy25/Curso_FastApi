@@ -96,7 +96,7 @@ def bloquear_foto(
     service: SobreFotoService = Depends(get_service),
     current_user=Depends(get_current_user),
 ):
-    return service.bloquear(foto_id, current_user)
+    return service.lock_photo(foto_id, current_user)
 
 
 @fotos_router.post("/{foto_id}/desbloquear", response_model=FotoEstadoPublic)

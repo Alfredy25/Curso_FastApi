@@ -358,7 +358,7 @@ class SobreFotoService:
             _raise_archivo_no_encontrado()
         _raise_debe_bloquear()
 
-    def bloquear(self, foto_id: int, current_user: dict) -> LockPublic:
+    def lock_photo(self, foto_id: int, current_user: dict) -> LockPublic:
         user_id = _resolve_user_id(current_user)
         now = _utcnow()
         self._lock_row_on_mysql(foto_id)
