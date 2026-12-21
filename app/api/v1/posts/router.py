@@ -84,7 +84,7 @@ def get_post(post_id: int = Path(..., ge=1, title="ID del post", description="Id
 
 @router.post("", response_model=PostPublic, response_description="Post creado (OK)", status_code=status.HTTP_201_CREATED)
 def create_post(
-        post: Annotated[PostCreate, Form()],
+        post: Annotated[PostCreate, Depends(PostCreate.as_form)],
         image: Optional[UploadFile] = File(None),
         db: Session = Depends(get_db),
         user = Depends(get_current_user)

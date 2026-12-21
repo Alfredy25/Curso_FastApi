@@ -75,9 +75,11 @@ class PostRepository:
         return author_obj
 
     def ensure_tag(self, name:str) -> TagORM:
+        normalize = name.strip().lower()
+
         tag_obj = self.db.execute(
             select(TagORM).where(
-                TagORM.name.ilike(name)
+                func.lower(TagORM.name) == normalize
             )
         ).scalar_one_or_none()
         if tag_obj:
@@ -97,8 +99,12 @@ class PostRepository:
         post = PostORM(title=title, content= content,
                        image_url=image_url, author=author_obj)
 
-        for tag in tags:
-            tag_obj = self.ensure_tag(name=tag["name"])
+        names = tags[0]["name"].split(",")
+        for name in names:
+            name = name.strip().lower()
+            if not name:
+                continue
+            tag_obj = self.ensure_tag(name=name)
             post.tags.append(tag_obj)
 
         self.db.add(post)
